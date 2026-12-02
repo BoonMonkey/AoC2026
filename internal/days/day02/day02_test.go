@@ -6,7 +6,7 @@ import (
 	"github.com/BoonMonkey/AoC2026/internal/testutil"
 )
 
-func TestDay01(t *testing.T) {
+func TestDay02(t *testing.T) {
 	input := testutil.ReadExample(t, "day02.txt")
 	day := Day{}
 
