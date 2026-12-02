@@ -1,46 +1,39 @@
 package day02
 
 import (
-	"bytes"
 	"strconv"
 	"strings"
 )
 
 type Day struct{}
 
-const instruction = "roygbv"
-
-func splitInput(input string) []string {
-	splitInput := strings.Split(input, "")
-	return splitInput
-}
-
-func instructionBuilder(instruction, input string) []string {
-	var buffer bytes.Buffer
-	for i := 0; i < len(splitInput(input)); i++ {
-		buffer.WriteString(instruction)
-	}
-	return strings.Split(buffer.String(), "")
-}
-
 func (d Day) Part1(input string) (string, error) {
-	startPos := 0
-	distanceTravelled := 0
-	splitInput := splitInput(input)
-	fullInstruction := instructionBuilder(instruction, input)
+	instruction := "roygbv"
+	pos := 0
 
-	for _, char := range splitInput {
-		for i := startPos; i < len(fullInstruction); i++ {
-			if char == fullInstruction[i] && i != startPos {
-				startPos = i
-				distanceTravelled = i
+	for _, char := range input {
+		for i := pos + 1; ; i++ {
+			if byte(char) == instruction[i%len(instruction)] {
+				pos = i
 				break
 			}
 		}
 	}
-	return strconv.Itoa(distanceTravelled), nil
+	return strconv.Itoa(pos), nil
 }
 
 func (d Day) Part2(input string) (string, error) {
-	return "todo", nil
+	return d.Part1(reorderInput(input))
+}
+
+func reorderInput(input string) string {
+	reverseInstruction := "rvbgyo"
+	var newInput strings.Builder
+
+	for _, char := range reverseInstruction {
+		counter := strings.Count(input, string(char))
+		newInput.WriteString(strings.Repeat(string(char), counter))
+	}
+
+	return newInput.String()
 }
