@@ -12,7 +12,7 @@ import (
 func main() {
 	cfg := cli.ParseFlags()
 
-	if err := solver.Run(days.All, cfg.Day, cfg.Part, cfg.Input); err != nil {
+	if err := solver.Run(days.All, cfg.Day, cfg.Part, cfg.Input, cfg.Parallel); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
