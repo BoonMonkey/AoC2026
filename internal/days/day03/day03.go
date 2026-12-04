@@ -1,7 +1,6 @@
 package day03
 
 import (
-	"fmt"
 	"strconv"
 	"strings"
 )
@@ -57,12 +56,25 @@ func squareFind(input string, rotation bool) string {
 					}
 				}
 			} else {
+				if p1 == p2 {
+					continue
+				}
+
 				dr := p2.Row - p1.Row
 				dc := p2.Col - p1.Col
 
-				fmt.Print(dr, dc)
+				p3 := Point{Row: p2.Row + dc, Col: p2.Col - dr}
+				p4 := Point{Row: p1.Row + dc, Col: p1.Col - dr}
+
+				if grid[p3] && grid[p4] {
+					count++
+				}
 			}
 		}
+	}
+
+	if rotation {
+		count /= 4
 	}
 	return strconv.Itoa(count)
 }
