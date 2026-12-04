@@ -1,7 +1,6 @@
 package day04
 
 import (
-	"fmt"
 	"strconv"
 	"strings"
 )
@@ -42,6 +41,9 @@ func (d Day) Part1(input string) (string, error) {
 
 func (d Day) Part2(input string) (string, error) {
 	jointInput := strings.Join(strings.Fields(input), "")
-	fmt.Println(jointInput)
-	return "todo", nil
+	out, err := d.Part1(jointInput)
+	if err != nil {
+		return "", err
+	}
+	return out, nil
 }
